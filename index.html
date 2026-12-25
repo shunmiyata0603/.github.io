@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Travel Monsters</title>
+<!-- ホーム画面に追加すると全画面のアプリとして起動する -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Travel Monsters">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; background: #000; color: #e8eef6;
+  font-family: -apple-system, "Hiragino Sans", sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+#root { position: fixed; inset: 0; overflow: hidden; }
+#boot { position: fixed; inset: 0; display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; text-align: center; padding: 16px; }
+#boot b { color: #5ac88c; font-size: 18px; letter-spacing: .04em; }
+#boot span { color: #8a97a8; font-size: 13px; }
+#err { color: #ff9a8a; font: 12px ui-monospace, monospace; white-space: pre-wrap; max-width: 90vw; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="boot"><b>Travel Monsters v108</b><span id="msg">読み込み中…</span><div id="err"></div></div>
+<script>
+window.addEventListener('error', function (e) { var b = document.getElementById('boot'); if (b) { b.hidden = false; document.getElementById('msg').textContent = '起動エラー'; document.getElementById('err').textContent = (e.message || '') + '\n' + (e.filename || '').split('/').pop() + ':' + (e.lineno || ''); } });
+</script>
+<script src="vend/react.js"></script>
+<script src="vend/react-dom.js"></script>
+<script src="game.js?v=108"></script>
+<script>
+(function () {
+  if (!window.React || !window.ReactDOM || !window.__TM_START) { document.getElementById('msg').textContent = '読み込みに失敗しました。 通信を確認して開き直してください'; return; }
+  window.__TM_START(document.getElementById('root'));
+  setTimeout(function () { var b = document.getElementById('boot'); if (b) b.remove(); }, 300);
+  var top0 = function () { if (window.scrollY || window.scrollX) window.scrollTo(0, 0); };
+  top0(); window.addEventListener('scroll', top0); window.addEventListener('resize', top0);
+  // 2回目からは通信なしでも起動できるようにする
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+</script>
+</body>
+</html>
