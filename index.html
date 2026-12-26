@@ -27,13 +27,13 @@ html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: non
 </head>
 <body>
 <div id="root"></div>
-<div id="boot"><b>Travel Monsters v124</b><span id="msg">読み込み中…</span><div id="err"></div></div>
+<div id="boot"><b>Travel Monsters v125</b><span id="msg">読み込み中…</span><div id="err"></div></div>
 <script>
 window.addEventListener('error', function (e) { var b = document.getElementById('boot'); if (b) { b.hidden = false; document.getElementById('msg').textContent = '起動エラー'; document.getElementById('err').textContent = (e.message || '') + '\n' + (e.filename || '').split('/').pop() + ':' + (e.lineno || ''); } });
 </script>
 <script src="vend/react.js"></script>
 <script src="vend/react-dom.js"></script>
-<script src="game.js?v=124"></script>
+<script src="game.js?v=125"></script>
 <script>
 (function () {
   if (!window.React || !window.ReactDOM || !window.__TM_START) { document.getElementById('msg').textContent = '読み込みに失敗しました。 通信を確認して開き直してください'; return; }
