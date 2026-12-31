@@ -14,6 +14,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="icon" href="icon-192.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="game-fonts-link" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
 <style>
 html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; background: #000; color: #e8eef6;
   font-family: -apple-system, "Hiragino Sans", sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
@@ -27,13 +29,13 @@ html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: non
 </head>
 <body>
 <div id="root"></div>
-<div id="boot"><b>Travel Monsters v139</b><span id="msg">読み込み中…</span><div id="err"></div></div>
+<div id="boot"><b>Travel Monsters v140</b><span id="msg">読み込み中…</span><div id="err"></div></div>
 <script>
 window.addEventListener('error', function (e) { var b = document.getElementById('boot'); if (b) { b.hidden = false; document.getElementById('msg').textContent = '起動エラー'; document.getElementById('err').textContent = (e.message || '') + '\n' + (e.filename || '').split('/').pop() + ':' + (e.lineno || ''); } });
 </script>
 <script src="vend/react.js"></script>
 <script src="vend/react-dom.js"></script>
-<script src="game.js?v=139"></script>
+<script src="game.js?v=140"></script>
 <script>
 (function () {
   if (!window.React || !window.ReactDOM || !window.__TM_START) { document.getElementById('msg').textContent = '読み込みに失敗しました。 通信を確認して開き直してください'; return; }
